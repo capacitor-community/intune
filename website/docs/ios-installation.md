@@ -75,9 +75,7 @@ To enable Face ID support, add a description for `NSFaceIDUsageScription` also k
 
 ## 5. Update Target iOS Version
 
-Intune App SDK 22 supports iOS 18 and above, so set the Deployment target for your app to 18 or higher:
-
-[![iOS 13](/img/intune/ios-13.png)](/img/intune/ios-13.png)
+Intune App SDK 22 supports iOS 18 and above, so set the Deployment target for your app to 18 or higher.
 
 ## 6. Disable Bitcode
 
