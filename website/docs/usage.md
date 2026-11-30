@@ -67,7 +67,7 @@ The `forcePrompt` option can be used to force the user to re-enter their login i
 
 - Android: the `MAMEnrollmentManager.Result` name, such as `NOT_LICENSED` or `COMPANY_PORTAL_REQUIRED`.
 - iOS: the `IntuneMAMEnrollmentStatusCode` value, such as `"200"` (account not licensed).
-- Both: `TIMEOUT` if Intune doesn't report a result within 60 seconds.
+- Both: `TIMEOUT` if Intune doesn't report a result within 60 seconds. This doesn't mean enrollment failed: Intune keeps retrying in the background.
 
 On successfully enrolling your application will close on iOS. If your application does not need to be managed by your company you do not need to call `registerAndEnrollAccount`.
 

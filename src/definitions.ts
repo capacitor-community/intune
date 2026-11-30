@@ -69,7 +69,8 @@ export interface IntuneMAMPlugin {
    *
    * Rejects when enrollment fails. The error's `code` is Intune's result: the `MAMEnrollmentManager.Result`
    * name on Android (for example `NOT_LICENSED`), or the `IntuneMAMEnrollmentStatusCode` value on iOS
-   * (for example `"200"`). It's `TIMEOUT` when Intune doesn't report a result within 60 seconds.
+   * (for example `"200"`). It's `TIMEOUT` when Intune doesn't report a result within 60 seconds,
+   * which doesn't mean enrollment failed: Intune keeps retrying in the background.
    */
   registerAndEnrollAccount: (options: IntuneMAMRegisterAndEnrollAccountOptions) => Promise<void>;
   loginAndEnrollAccount: () => Promise<void>;
