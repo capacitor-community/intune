@@ -293,8 +293,13 @@ public class IntunePlugin extends Plugin {
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                     ? pm.getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA))
                     : pm.getApplicationInfo(packageName, PackageManager.GET_META_DATA);
+            String version = info.metaData == null ? null : info.metaData.getString("com.microsoft.intune.mam.MAMSDKVersion");
+            if (version == null) {
+                call.reject("Couldn't read the Intune SDK version");
+                return;
+            }
             JSObject data = new JSObject();
-            data.put("version", info.metaData.getString("com.microsoft.intune.mam.MAMSDKVersion"));
+            data.put("version", version);
             call.resolve(data);
         } catch (PackageManager.NameNotFoundException e) {
             call.reject("Couldn't read the Intune SDK version", e);
